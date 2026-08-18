@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kado kecil buat Ita 🎂</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .cake-wrap{ position:relative; width:240px; height:240px; margin:6px auto 26px; }
+
+  .plate{
+    position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+    width:230px; height:230px;
+    background:radial-gradient(circle at 50% 42%, #fbf7ff 0%, #f1e6ff 55%, #dcc4f7 100%);
+    border-radius:50%;
+    box-shadow:0 20px 40px -14px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.7);
+  }
+
+  #qr-box{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-46%);
+    width:150px; height:150px;
+    background:#fff;
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 22px -6px rgba(0,0,0,0.4);
+    overflow:hidden;
+  }
+  #qr-box img, #qr-box canvas, #qr-box table{ width:136px !important; height:136px !important; }
+
+  .icing{
+    position:absolute; left:50%; bottom:186px; transform:translateX(-50%);
+    width:210px; height:36px;
+    background:var(--gold-soft);
+    border-radius:100px 100px 0 0 / 30px 30px 0 0;
+    clip-path: polygon(0% 100%, 3% 30%, 8% 90%, 13% 20%, 18% 90%, 23% 25%, 28% 90%,
+      33% 20%, 38% 90%, 43% 25%, 48% 90%, 53% 20%, 58% 90%, 63% 25%, 68% 90%,
+      73% 20%, 78% 90%, 83% 25%, 88% 90%, 93% 20%, 97% 90%, 100% 30%, 100% 100%);
+    opacity:0.95;
+  }
+
+  .candle{
+    position:absolute; left:50%; bottom:216px; transform:translateX(-50%);
+    width:10px; height:34px;
+    background:repeating-linear-gradient(180deg, var(--amethyst) 0 6px, #cbabe9 6px 12px);
+    border-radius:3px;
+  }
+  .flame{
+    position:absolute; left:50%; bottom:249px; transform:translateX(-50%);
+    width:9px; height:14px;
+    background:radial-gradient(circle at 50% 70%, #fff6d8, var(--gold) 60%, #d98f3a 100%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation:flicker 1.6s ease-in-out infinite;
+    filter:drop-shadow(0 0 6px rgba(227,199,126,0.9));
+  }
+  @keyframes flicker{
+    0%,100%{ transform:translateX(-50%) scale(1) rotate(-2deg); }
+    50%{ transform:translateX(-50%) scale(0.92,1.08) rotate(2deg); }
+  }
+
+  .hint{
+    font-size:13px; color:var(--lilac); letter-spacing:.02em;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:2px;
+  }
+  .hint svg{ flex:none; }
+
+  details{ margin-top:24px; text-align:left; }
+  summary{
+    cursor:pointer; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:rgba(203,171,233,0.55); text-align:center; list-style:none;
+  }
+  summary::-webkit-details-marker{ display:none; }
+  .settings{
+    margin-top:14px; padding:14px; border:1px solid var(--line); border-radius:12px;
+    background:rgba(0,0,0,0.15);
+  }
+  .settings label{ font-size:11.5px; color:var(--lilac); display:block; margin-bottom:6px; }
+  .settings input{
+    width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--line);
+    background:rgba(255,255,255,0.05); color:var(--cream); font-family:'Jost',sans-serif; font-size:13px;
+    margin-bottom:10px;
+  }
+  .settings .btn{ width:100%; padding:10px; font-size:12.5px; }
+</style>
+</head>
+<body>
+
+<div class="sparkles" id="sparkles"></div>
+
+<div class="card">
+  <p class="eyebrow">sebuah kado kecil</p>
+  <h1>Untuk Ita 🎂</h1>
+  <p class="sub">Ada sesuatu yang nunggu di baliknya.<br>Scan kuenya dulu, ya.</p>
+
+  <div class="cake-wrap">
+    <div class="flame"></div>
+    <div class="candle"></div>
+    <div class="icing"></div>
+    <div class="plate">
+      <div id="qr-box"></div>
+    </div>
+  </div>
+
+  <p class="hint">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cbabe9" stroke-width="1.6"><path d="M7 4h3v3H7zM4 4h.01M4 7h.01M17 4h3v3h-3zM14 4h.01M20 7h.01M7 17h3v3H7zM4 17h.01M4 20h.01M14 14h3v3h-3zM14 20h3v.01M20 14h.01M20 17v3h-3"/></svg>
+    Arahkan kamera HP ke QR di atas
+  </p>
+
+  <p id="host-warning" style="display:none; margin-top:16px; font-size:12px; line-height:1.6; color:#f0c98a; background:rgba(240,201,138,0.1); border:1px solid rgba(240,201,138,0.3); border-radius:10px; padding:10px 14px;">
+    ⚠ Halaman ini masih dibuka dari file lokal, belum online. QR di atas <b>belum bisa discan dari HP lain</b>. Upload dulu seluruh folder ini ke hosting (misal Netlify Drop), lalu isi link <code>secret.html</code> yang online itu di pengaturan ⚙ di bawah, baru generate ulang QR-nya.
+  </p>
+
+  <details>
+    <summary>⚙ pengaturan (buat yang bikin kado)</summary>
+    <div class="settings">
+      <label for="target">Link halaman kado (secret.html) setelah di-hosting</label>
+      <input id="target" type="text" placeholder="https://namamu.contoh/secret.html">
+      <button class="btn" onclick="regenerate()">Buat ulang QR</button>
+    </div>
+  </details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  if(window.location.protocol === 'file:'){
+    document.getElementById('host-warning').style.display = 'block';
+  }
+
+  // ambient sparkles
+  const sparkleHost = document.getElementById('sparkles');
+  for(let i=0;i<26;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.setProperty('--drift', (Math.random()*60-30)+'px');
+    s.style.animationDuration = (6+Math.random()*8)+'s';
+    s.style.animationDelay = (Math.random()*8)+'s';
+    sparkleHost.appendChild(s);
+  }
+
+  // default target: secret.html next to this file. Update via the settings panel
+  // once you host both files online, so a real phone camera can scan it.
+  let targetUrl = new URL('secret.html', window.location.href).href;
+  let qrInstance = null;
+
+  function drawQR(url){
+    const box = document.getElementById('qr-box');
+    box.innerHTML = '';
+    try{
+      if(typeof QRCode === 'undefined'){
+        box.innerHTML = '<span style="color:#5a2a83;font-size:11px;padding:8px;text-align:center;">QR gagal dimuat.<br>Cek koneksi internet lalu refresh.</span>';
+        return;
+      }
+      qrInstance = new QRCode(box, {
+        text: url,
+        width: 136,
+        height: 136,
+        colorDark: '#241134',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }catch(e){
+      box.innerHTML = '<span style="color:#5a2a83;font-size:11px;padding:8px;">Gagal bikin QR.</span>';
+      console.error(e);
+    }
+  }
+
+  function regenerate(){
+    const val = document.getElementById('target').value.trim();
+    if(val){ targetUrl = val; }
+    drawQR(targetUrl);
+  }
+
+  document.getElementById('target').value = targetUrl;
+  window.addEventListener('load', () => drawQR(targetUrl));
+</script>
+
+</body>
+</html>
